@@ -537,3 +537,6 @@
 
 /* ===== Fork (ČTÚ) specific ===== */
 "title_normal_mode" = "Běžné měření";
+
+/* ===== History: certified measurement (wording aligned with open-rmbt-android) ===== */
+"title_certified_mode" = "Certifikované měření";

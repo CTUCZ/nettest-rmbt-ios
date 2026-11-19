@@ -22,8 +22,6 @@ class RMBTTestExportCell: UITableViewCell {
 
     static let ID = "RMBTTestExportCell"
 
-    private let tint = UIColor(named: "tintColor")
-
     @IBOutlet weak var pdfButton: UIButton!
     @IBOutlet weak var xlsxButton: UIButton!
     @IBOutlet weak var csvButton: UIButton!
@@ -59,15 +57,7 @@ class RMBTTestExportCell: UITableViewCell {
 
     private func configureButtons() {
         [(pdfButton, "pdf"), (xlsxButton, "xlsx"), (csvButton, "csv")].forEach {
-            $0.0.configuration?.background.backgroundColor = .clear
-            $0.0.configuration?.background.strokeColor = tint
-            $0.0.tintColor = tint
-            $0.0.configuration?.showsActivityIndicator = false
-            $0.0.configuration?.imagePadding = 4
-            $0.0.configuration?.contentInsets = .init(top: 4, leading: 8, bottom: 4, trailing: 8)
-            $0.0.configuration?.title = $0.1.uppercased()
-            $0.0.configuration?.image = .init(named: "filetype-\($0.1)-icon")
-            $0.0.accessibilityLabel = NSLocalizedString("Export data", comment: "") + " \($0.1)"
+            $0.0.applyExportStyle(format: $0.1)
         }
     }
 

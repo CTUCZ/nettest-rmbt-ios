@@ -71,6 +71,9 @@ import ObjectMapper
     
     public var fencesCount: Int?
 
+    /// True when the test belongs to a certified measurement (performed on the web / Android client).
+    public var certMode: Bool?
+
     @objc func json() -> [String: Any] {
         return self.toJSON()
     }
@@ -103,5 +106,6 @@ import ObjectMapper
         loopUuid            <- map["loop_uuid"]
         isCoverageFences    <- map["isCoverageFences"]
         fencesCount         <- map["fencesCount"]
+        certMode            <- map["cert_mode"]
     }
 }

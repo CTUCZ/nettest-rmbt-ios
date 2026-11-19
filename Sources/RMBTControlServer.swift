@@ -38,6 +38,8 @@ public extension Notification.Name {
     public var statsURL: URL? = URL(string: RMBTHelpers.RMBTLocalize(urlString: RMBTConfig.RMBT_STATS_URL))
     public var mapServerURL: URL?
     public var statisticServerURL: URL?
+    /// Used when the settings response has not (yet) provided `url_statistic_server`.
+    static let fallbackStatisticServerURL = URL(string: "https://app-cloud.netztest.at/RMBTStatisticServer")!
 
     public lazy var termsAndConditions: SettingsResponse.Settings.TermsAndConditions = {
         let settings = SettingsResponse.Settings.TermsAndConditions()
@@ -674,7 +676,7 @@ extension RMBTControlServer {
 
         return try await session.download(
             for: format.downloadRequest(
-                baseURL: statisticServerURL ?? URL(string: "https://app-cloud.netztest.at/RMBTStatisticServer")!,
+                baseURL: statisticServerURL ?? Self.fallbackStatisticServerURL,
                 openTestUUIDs: openTestUUIDs,
                 maxResults: openTestUUIDs.count > 1 ? min(openTestUUIDs.count, 100) : nil
             )

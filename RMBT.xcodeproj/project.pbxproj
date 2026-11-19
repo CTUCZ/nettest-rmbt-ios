@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		03344017D05F9F2CF6ECFC03 /* CertifiedLoopPDFExporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1ADB74D91850817F2C30EE2 /* CertifiedLoopPDFExporterTests.swift */; };
+		088C63774CA0E138D16E511E /* CertifiedHistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F49FE74A1A33C7C948D52E23 /* CertifiedHistoryTests.swift */; };
 		10A889E23D4FE9A3F1594395 /* SpeedMeasurementResponseDurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90ECDA98D92331F2498569F8 /* SpeedMeasurementResponseDurationTests.swift */; };
 		1674B3A0DEB6A5D16DCCEB05 /* TestExportFormatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 071A0F1DC373E30C4AE1A82B /* TestExportFormatTests.swift */; };
 		17CAE37F76166381D9D66810 /* NWUDPConnectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E55EB25A9BF044C2410508FA /* NWUDPConnectionTests.swift */; };
@@ -109,6 +111,7 @@
 		66A000012F10000000000001 /* FenceRadiusCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66A000012F10000000000002 /* FenceRadiusCalculator.swift */; };
 		66A000022F20000000000001 /* CoverageButtonGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66A000022F20000000000002 /* CoverageButtonGate.swift */; };
 		66A000022F20000000000003 /* CoverageButtonGateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66A000022F20000000000004 /* CoverageButtonGateTests.swift */; };
+		67AF69A1573C6BE5FF1E2BD5 /* CertifiedLoopPDFExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D956E132052308AE8FDDD0F /* CertifiedLoopPDFExporter.swift */; };
 		6A9044F9092633D8DA5EA786 /* CoverageWholeLoopMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 592D3AD687AF15CB514535B2 /* CoverageWholeLoopMapView.swift */; };
 		729052D66C2BA835393FCD9C /* RMBTServerSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 497D16B002EFC822FB33FF1A /* RMBTServerSelectionViewController.swift */; };
 		7E9819F45E7330372FF7FDF1 /* Pods_RMBTTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 34EAAD260B73771684B942BA /* Pods_RMBTTests.framework */; };
@@ -140,6 +143,7 @@
 		C7F08F6A1769F37700741844 /* CoreTelephony.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C7F08F691769F37600741844 /* CoreTelephony.framework */; };
 		C7F3FB33179CC86900E336CF /* terms_conditions_long.html in Resources */ = {isa = PBXBuildFile; fileRef = C7F3FB35179CC86900E336CF /* terms_conditions_long.html */; };
 		C7F599A71A2A81940020ADC4 /* RMBTHistoryIndexCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = C7F599A61A2A81940020ADC4 /* RMBTHistoryIndexCell.xib */; };
+		CF3197C940C590D78577AB80 /* UIButton+ExportStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C048662319F90D4409E63FD /* UIButton+ExportStyle.swift */; };
 		DBD96290853D2166E13105FF /* CoverageReadinessView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90C19D1EDC52AD081E106F82 /* CoverageReadinessView.swift */; };
 		DFA09F3A7793F33E3FFB9641 /* RMBTUpgradeResponseParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DB86CF3B38C1D1004F10C92 /* RMBTUpgradeResponseParserTests.swift */; };
 		E0039E83B418A2BCE9C5CFDF /* RMBTSpeedFormatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98B665BCF169C2C95D1BA18E /* RMBTSpeedFormatTests.swift */; };
@@ -501,6 +505,8 @@
 		67B5D74D919A5051275BF971 /* RMBTTestConnection.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RMBTTestConnection.swift; sourceTree = "<group>"; };
 		6DB86CF3B38C1D1004F10C92 /* RMBTUpgradeResponseParserTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RMBTUpgradeResponseParserTests.swift; sourceTree = "<group>"; };
 		72D05593EDAA909A64A4E7C4 /* cs */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/Localizable.strings; sourceTree = "<group>"; };
+		7C048662319F90D4409E63FD /* UIButton+ExportStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "UIButton+ExportStyle.swift"; sourceTree = "<group>"; };
+		7D956E132052308AE8FDDD0F /* CertifiedLoopPDFExporter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CertifiedLoopPDFExporter.swift; sourceTree = "<group>"; };
 		7FA27057F217F004051512FB /* BuildIdentity.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = BuildIdentity.xcconfig; sourceTree = "<group>"; };
 		89CA21386C488DD817CA1DC2 /* Pods-RMBT.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RMBT.debug.xcconfig"; path = "Pods/Target Support Files/Pods-RMBT/Pods-RMBT.debug.xcconfig"; sourceTree = "<group>"; };
 		8BA973DDAECAF68EF2D7E36C /* cs */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = cs; path = "cs.lproj/RMBT-InfoPlist.strings"; sourceTree = "<group>"; };
@@ -559,6 +565,7 @@
 		CEF5EF2BE1604ECA941CCB6C /* cs */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.html; name = cs; path = cs.lproj/loop_mode_info.html; sourceTree = "<group>"; };
 		D77B2B18701D00583CC5E7CF /* SIMInfoView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SIMInfoView.swift; sourceTree = "<group>"; };
 		DBC8560ED2953015C89321EF /* IPVersionRestrictionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IPVersionRestrictionTests.swift; sourceTree = "<group>"; };
+		E1ADB74D91850817F2C30EE2 /* CertifiedLoopPDFExporterTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CertifiedLoopPDFExporterTests.swift; sourceTree = "<group>"; };
 		E1DCF69863D6E1970538CB5B /* hu */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/Localizable.strings; sourceTree = "<group>"; };
 		E5499ABE6B45E9DA068C4DD0 /* cs */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.html; name = cs; path = cs.lproj/loop_mode_info2.html; sourceTree = "<group>"; };
 		E55EB25A9BF044C2410508FA /* NWUDPConnectionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NWUDPConnectionTests.swift; sourceTree = "<group>"; };
@@ -808,6 +815,7 @@
 		E9E9E90227429B6B005EB393 /* RMBTTestLandscapeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RMBTTestLandscapeView.swift; sourceTree = "<group>"; };
 		E9E9E90427429B90005EB393 /* RMBTTestLandscapeView.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RMBTTestLandscapeView.xib; sourceTree = "<group>"; };
 		F2E61ADF7F1C3EBF7BEFE079 /* ServerSelectionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ServerSelectionTests.swift; sourceTree = "<group>"; };
+		F49FE74A1A33C7C948D52E23 /* CertifiedHistoryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CertifiedHistoryTests.swift; sourceTree = "<group>"; };
 		F620A48D0EF31330DAC04D48 /* Pods-RMBT.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RMBT.release.xcconfig"; path = "Pods/Target Support Files/Pods-RMBT/Pods-RMBT.release.xcconfig"; sourceTree = "<group>"; };
 		F9B31A1B1AA4C5E82BF1F7F6 /* CoverageTermsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CoverageTermsView.swift; sourceTree = "<group>"; };
 		FE1B81F436EF91634924FBE8 /* hr */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = hr; path = hr.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -861,6 +869,15 @@
 				64A52344AA25543676788609 /* SIMInfoSnapshotBuilderTests.swift */,
 			);
 			path = SIMInfo;
+			sourceTree = "<group>";
+		};
+		2EC60DAC674E0365F8811647 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				52BDC5851C21B6EBF5B06452 /* Certified */,
+			);
+			name = History;
+			path = History;
 			sourceTree = "<group>";
 		};
 		4987C42A2E548B6F0047219C /* Recovered References */ = {
@@ -1089,6 +1106,16 @@
 				F9B31A1B1AA4C5E82BF1F7F6 /* CoverageTermsView.swift */,
 			);
 			path = NetworkCoverage;
+			sourceTree = "<group>";
+		};
+		52BDC5851C21B6EBF5B06452 /* Certified */ = {
+			isa = PBXGroup;
+			children = (
+				F49FE74A1A33C7C948D52E23 /* CertifiedHistoryTests.swift */,
+				E1ADB74D91850817F2C30EE2 /* CertifiedLoopPDFExporterTests.swift */,
+			);
+			name = Certified;
+			path = Certified;
 			sourceTree = "<group>";
 		};
 		5754BBE0A9CAB6EAA8B3E0BD /* SIMInfo */ = {
@@ -1391,6 +1418,7 @@
 				C7ECD90A174DAE92000DF966 /* App */,
 				C7DE1482173E8F610079477A /* Supporting Files */,
 				5754BBE0A9CAB6EAA8B3E0BD /* SIMInfo */,
+				7D956E132052308AE8FDDD0F /* CertifiedLoopPDFExporter.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -1424,6 +1452,7 @@
 				98B665BCF169C2C95D1BA18E /* RMBTSpeedFormatTests.swift */,
 				071A0F1DC373E30C4AE1A82B /* TestExportFormatTests.swift */,
 				90ECDA98D92331F2498569F8 /* SpeedMeasurementResponseDurationTests.swift */,
+				2EC60DAC674E0365F8811647 /* History */,
 			);
 			name = "Unit Tests";
 			path = RMBTTests;
@@ -1752,6 +1781,7 @@
 				3628C53A27563AA40001E885 /* RMBTHistoryQoSTitledResultCell.swift */,
 				49B28C772BA1914E00697BB4 /* RMBTTestExportCell.swift */,
 				49B28C782BA1914E00697BB4 /* RMBTTestExportCell.xib */,
+				7C048662319F90D4409E63FD /* UIButton+ExportStyle.swift */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
@@ -2158,6 +2188,8 @@
 				E0039E83B418A2BCE9C5CFDF /* RMBTSpeedFormatTests.swift in Sources */,
 				1674B3A0DEB6A5D16DCCEB05 /* TestExportFormatTests.swift in Sources */,
 				10A889E23D4FE9A3F1594395 /* SpeedMeasurementResponseDurationTests.swift in Sources */,
+				088C63774CA0E138D16E511E /* CertifiedHistoryTests.swift in Sources */,
+				03344017D05F9F2CF6ECFC03 /* CertifiedLoopPDFExporterTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2424,6 +2456,8 @@
 				2A1C22D71D03B25286561EF6 /* RMBTTestConnection.swift in Sources */,
 				6A9044F9092633D8DA5EA786 /* CoverageWholeLoopMapView.swift in Sources */,
 				2765A4C6A1F93478576DF5E9 /* CoverageLoopSegmentsListView.swift in Sources */,
+				67AF69A1573C6BE5FF1E2BD5 /* CertifiedLoopPDFExporter.swift in Sources */,
+				CF3197C940C590D78577AB80 /* UIButton+ExportStyle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

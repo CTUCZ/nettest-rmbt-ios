@@ -519,3 +519,6 @@
 
 /* ===== Fork (ČTÚ) specific ===== */
 "title_normal_mode" = "Běžné měření";
+
+/* ===== TODO: NEEDS TRANSLATION (English placeholder) ===== */
+"title_certified_mode" = "Certified measurement";

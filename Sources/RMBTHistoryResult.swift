@@ -37,6 +37,22 @@ class RMBTHistoryLoopResult: RMBTHistoryResult {
         loopResults.first is RMBTHistoryCoverageResult
     }
 
+    /// A loop is a certified measurement when any of its results is (the server flags every record of one).
+    var isCertified: Bool {
+        loopResults.contains(where: \.isCertMode)
+    }
+
+    /// The `loop_uuid` sent to the PDF export, or nil when the loop is not certified or its records carry none.
+    /// Deliberately not `loopUuid`, which falls back to the test uuid and must never be sent to the export endpoint.
+    var certifiedLoopUuid: String? {
+        isCertified ? loopResults.compactMap(\.loopUuid).first : nil
+    }
+
+    /// Loops with several results, and every certified loop (it hosts the PDF button), get a header row.
+    var showsHeader: Bool {
+        loopResults.count > 1 || isCertified
+    }
+
     /// Returns the sum of all per-segment fence counts, or nil when no counts are available.
     var totalFencesCount: Int? {
         let counts = loopResults.compactMap { ($0 as? RMBTHistoryCoverageResult)?.historyItem.fencesCount }
@@ -72,6 +88,7 @@ class RMBTHistoryResult: NSObject {
     private(set) var uuid: String = ""
     private(set) var openTestUuid: String?
     fileprivate(set) var loopUuid: String?
+    private(set) var isCertMode: Bool = false
     fileprivate(set) var timestamp: Date = Date(timeIntervalSince1970: 0)
     fileprivate(set) var timeString: String?
     
@@ -109,6 +126,7 @@ class RMBTHistoryResult: NSObject {
         uuid = response["test_uuid"] as? String ?? ""
         openTestUuid = response["open_test_uuid"] as? String
         loopUuid = response["loop_uuid"] as? String
+        isCertMode = response["cert_mode"] as? Bool ?? false
         deviceModel = response["model"] as? String
         timeString = response["time_string"] as? String
             

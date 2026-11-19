@@ -538,3 +538,6 @@
 
 "preferences_developer_map_server" = "Map server";
 "preferences_override_map_enabled" = "Override map server";
+
+/* ===== History: certified measurement ===== */
+"title_certified_mode" = "Certified measurement";

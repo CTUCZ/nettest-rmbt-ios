@@ -62,7 +62,10 @@ final class RMBTHistoryIndexViewController: UIViewController {
     var loading = false
     
     private var testResults: [RMBTHistoryLoopResult] = []
-    private var expandedLoopUuids: [String] = []
+    private var expandedLoopUuids: Set<String> = []
+    /// `loop_uuid`s of certified loops whose PDF is being downloaded (drives the header button spinner).
+    private var exportingLoopUuids: Set<String> = []
+    private let pdfExporter = CertifiedLoopPDFExporter()
     private var nextBatchIndex: Int = 0
     
     override var preferredStatusBarStyle: UIStatusBarStyle { return .lightContent }
@@ -188,6 +191,7 @@ final class RMBTHistoryIndexViewController: UIViewController {
     @objc private func refreshFromTableView(_ sender: Any) {
         tableViewController?.refreshControl?.beginRefreshing()
         testResults = []
+        expandedLoopUuids = [] // explicit user refresh only; tab switches (refresh()) keep the expansion state
         nextBatchIndex = 0
         getNextBatch()
     }
@@ -283,8 +287,8 @@ final class RMBTHistoryIndexViewController: UIViewController {
                 if loopResults.count > 0 {
                     let resultGroup = RMBTHistoryLoopResult(from: loopResults)
                     self.testResults.append(resultGroup)
-                    if resultGroup.loopResults.count == 1, let loopUuid = resultGroup.loopUuid {
-                        self.expandedLoopUuids.append(loopUuid)
+                    if !resultGroup.showsHeader, let loopUuid = resultGroup.loopUuid {
+                        self.expandedLoopUuids.insert(loopUuid)
                     }
                 }
             }
@@ -432,14 +436,14 @@ extension RMBTHistoryIndexViewController: UITableViewDataSource, UITableViewDele
     }
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        guard section < testResults.count, testResults[section].loopResults.count > 1 else {
+        guard section < testResults.count, testResults[section].showsHeader else {
             return 0
         }
         return 56
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        guard section < testResults.count, testResults[section].loopResults.count > 1 else {
+        guard section < testResults.count, testResults[section].showsHeader else {
             return nil
         }
         let header = tableView.dequeueReusableHeaderFooterView(withIdentifier: RMBTHistoryLoopCell.ID) as! RMBTHistoryLoopCell
@@ -460,9 +464,20 @@ extension RMBTHistoryIndexViewController: UITableViewDataSource, UITableViewDele
             let networkTypeIcon = RMBTNetworkTypeConstants.networkTypeDictionary[loopResult.networkTypeServerDescription]?.icon
             header.typeImageView.image = networkTypeIcon
             header.typeImageView.tintColor = nil
-            header.subtitleLabel.text = NSLocalizedString("title_loop_mode", comment: "")
+            header.subtitleLabel.text = NSLocalizedString(loopResult.isCertified ? "title_certified_mode" : "title_loop_mode", comment: "")
             header.pointsLabel.isHidden = true
         }
+
+        // Bind all recycled-header state explicitly: PDF button (certified loops with a loop_uuid only) and chevron.
+        let certifiedLoopUuid = loopResult.certifiedLoopUuid
+        header.setPDFButton(
+            visible: certifiedLoopUuid != nil,
+            loading: certifiedLoopUuid.map { exportingLoopUuids.contains($0) } ?? false
+        )
+        header.onPDFTap = { [weak self] in
+            self?.exportCertifiedLoopPDF(loopResult)
+        }
+        header.setExpanded(loopResult.loopUuid.map { expandedLoopUuids.contains($0) } ?? false)
 
         header.onExpand = { [unowned self] in
             // A coverage (signal measurement) series opens the whole-loop map (all segments aggregated) instead of
@@ -473,18 +488,82 @@ extension RMBTHistoryIndexViewController: UITableViewDataSource, UITableViewDele
                 self.expandLoopSection(loopResult.loopUuid ?? "")
             }
         }
-        // header.bottomBorder is hidden by default to avoid border overlapping
-        if section < testResults.count - 1 {
-            header.bottomBorder.isHidden = true
-        }
+        // The bottom border is only shown on the last section, to avoid borders overlapping
+        header.bottomBorder.isHidden = section < testResults.count - 1
         return header
     }
     
+    // MARK: Certified loop PDF export
+
+    private func exportCertifiedLoopPDF(_ loopResult: RMBTHistoryLoopResult) {
+        guard let loopUuid = loopResult.certifiedLoopUuid,
+              exportingLoopUuids.insert(loopUuid).inserted else { return }
+        refreshPDFButtons(forLoopUuid: loopUuid)
+
+        let baseURL = RMBTControlServer.shared.statisticServerURL
+        let fileName = (loopResult.timeStringIn24hFormat ?? "certified-measurement") + ".pdf"
+        let exporter = pdfExporter
+
+        Task { @MainActor [weak self] in
+            let result: Result<URL, Error>
+            do {
+                result = .success(try await exporter.exportPDF(loopUUID: loopUuid, baseURL: baseURL, fileName: fileName))
+            } catch {
+                result = .failure(error)
+            }
+
+            guard let self else {
+                if case .success(let fileURL) = result { CertifiedLoopPDFExporter.discard(fileURL) }
+                return
+            }
+            let finishExport = { [weak self] in
+                self?.exportingLoopUuids.remove(loopUuid)
+                self?.refreshPDFButtons(forLoopUuid: loopUuid)
+            }
+
+            // The user may have left the list while the PDF was generated, or another preview/alert is on screen:
+            // don't present over it (and don't leave the downloaded file behind).
+            guard self.isViewLoaded, self.view.window != nil,
+                  let navigationController = self.navigationController,
+                  navigationController.topViewController === self,
+                  navigationController.presentedViewController == nil else {
+                if case .success(let fileURL) = result { CertifiedLoopPDFExporter.discard(fileURL) }
+                finishExport()
+                return
+            }
+
+            switch result {
+            case .success(let fileURL):
+                let previewViewController = RMBTFilePreviewViewController()
+                previewViewController.configure(fileURLs: [fileURL])
+                // The spinner stays until the (slow) preview is on screen, so the button never looks idle in between.
+                navigationController.present(previewViewController, animated: true, completion: finishExport)
+            case .failure(let error):
+                finishExport()
+                Log.logger.error(error)
+                UIAlertController.presentAlert(
+                    title: NSLocalizedString("Export data", comment: ""),
+                    text: error.localizedDescription,
+                    cancelTitle: NSLocalizedString("Dismiss", comment: ""),
+                    cancelAction: { _ in },
+                    otherAction: nil
+                )
+            }
+        }
+    }
+
+    /// Rebinds every (visible) header of the loop: a loop split across history batches can have several sections,
+    /// and refreshes may have reordered sections while the PDF was downloading.
+    private func refreshPDFButtons(forLoopUuid loopUuid: String) {
+        for (section, loopResult) in testResults.enumerated() where loopResult.certifiedLoopUuid == loopUuid {
+            let header = tableView.headerView(forSection: section) as? RMBTHistoryLoopCell
+            header?.setPDFButton(visible: true, loading: exportingLoopUuids.contains(loopUuid))
+        }
+    }
+
     private func expandLoopSection(_ loopUuid: String) {
-        if let loopUuidIndex = expandedLoopUuids.firstIndex(of: loopUuid) {
-            expandedLoopUuids.remove(at: loopUuidIndex)
-        } else {
-            expandedLoopUuids.append(loopUuid)
+        if expandedLoopUuids.remove(loopUuid) == nil {
+            expandedLoopUuids.insert(loopUuid)
         }
         tableView.beginUpdates()
         tableView.endUpdates()
@@ -517,7 +596,7 @@ extension RMBTHistoryIndexViewController: UITableViewDataSource, UITableViewDele
                 cell.configureAsSpeedTest(with: testResult)
             }
             
-            if testResults[indexPath.section].loopResults.count > 1 {
+            if testResults[indexPath.section].showsHeader {
                 cell.leftPaddingConstraint?.constant = 32
             } else {
                 cell.leftPaddingConstraint?.constant = 20
